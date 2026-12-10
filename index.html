@@ -1,0 +1,2601 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แบบทดสอบระบบมาตรฐานแรงงานไทย 8001-2563</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --navy: #183249;
+      --deep: #102638;
+      --cream: #faf7f0
+      --paper: #fffefa;
+      --orange: #da7753;
+      --orange-pale: #fff0e7;
+      --line: #e7e3dc;
+      --muted: #667685;
+      --green: #16745c;
+      --green-pale: #e8f5ef;
+      --red: #b93829;
+      --red-pale: #fdeceb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--navy);
+      font-family: "Sarabun", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    body[lang="my"] {
+      font-family: "Noto Sans Myanmar", sans-serif;
+      line-height: 1.8;
+    }
+    button, input, select {
+      font-family: "Sarabun", sans-serif;
+    }
+    button { cursor: pointer; }
+    body[lang="my"] button,
+    body[lang="my"] input,
+    body[lang="my"] select {
+      font-family: "Noto Sans Myanmar", sans-serif;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 2px;
+    }
+    .site-header {
+      background: var(--deep);
+      color: white;
+      padding: 18px max(24px, calc((100vw - 1060px)/2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Prompt", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #f3b48f;
+      flex: none;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-label {
+      font-size: 13px;
+      color: #b8c8d0;
+      letter-spacing: .04em;
+    }
+    .language-toggle {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+    }
+    .language-toggle button {
+      border: 0;
+      background: transparent;
+      color: #d5e1e5;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .language-toggle button[aria-pressed="true"] {
+      background: #fff;
+      color: var(--deep);
+    }
+    main {
+      max-width: 1060px;
+      margin: auto;
+      padding: 44px 24px 72px;
+      min-height: calc(100vh - 140px);
+    }
+    .eyebrow {
+      color: var(--orange);
+      font-family: "Prompt", sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: .09em;
+    }
+    body[lang="my"] .eyebrow,
+    body[lang="my"] h1,
+    body[lang="my"] h2,
+    body[lang="my"] h3,
+    body[lang="my"] .quiz-top .count {
+      font-family: "Noto Sans Myanmar", sans-serif;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 {
+      font-family: "Prompt", sans-serif;
+      line-height: 1.35;
+    }
+    body[lang="my"] h1,
+    body[lang="my"] h2,
+    body[lang="my"] h3 { line-height: 1.65; }
+    h1 {
+      font-size: clamp(30px, 4.5vw, 48px);
+      letter-spacing: -.03em;
+      margin: 12px 0 16px;
+      max-width: 750px;
+    }
+    h2 { font-size: clamp(22px, 3vw, 31px); }
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 660px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.38fr .62fr;
+      gap: 36px;
+      align-items: start;
+      padding: 12px 0 24px;
+    }
+    .intro-art {
+      background: var(--navy);
+      min-height: 380px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .intro-art:before, .intro-art:after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      width: 350px;
+      height: 350px;
+    }
+    .intro-art:before { transform: translate(110px, -110px); }
+    .intro-art:after { transform: translate(-110px, 130px); }
+    .art-sheet {
+      position: relative;
+      z-index: 1;
+      background: #fffdfa;
+      width: 188px;
+      height: 230px;
+      border-radius: 12px;
+      padding: 28px 24px;
+      transform: rotate(-7deg);
+      box-shadow: 15px 18px 0 rgba(218,119,83,.85), 0 20px 45px rgba(0,0,0,.25);
+    }
+    .art-sheet .line {
+      height: 8px;
+      border-radius: 4px;
+      background: #e5e9e9;
+      margin: 13px 0;
+    }
+    .art-sheet .line.short {
+      width: 60%;
+      background: #e8b79f;
+    }
+    .art-sheet svg {
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 24px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 7px 14px;
+      background: white;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .pill svg {
+      width: 17px;
+      height: 17px;
+      color: var(--orange);
+    }
+    .trainee-form {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(24,50,73,.04);
+      margin-bottom: 22px;
+    }
+    .form-section-title {
+      font-family: "Prompt", sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+    }
+    .form-section-title svg {
+      width: 19px;
+      height: 19px;
+      color: var(--orange);
+      flex: none;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full-span {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .req { color: var(--orange); }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d5dbd9;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 16px;
+      transition: border-color .2s;
+    }
+    .form-control:hover { border-color: #b7c2c0; }
+    .form-control:focus { border-color: var(--orange); outline: none; }
+    .form-control.invalid {
+      border-color: var(--red);
+      background: #fff9f8;
+    }
+    .form-error {
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .primary, .secondary, .danger {
+      border-radius: 11px;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      transition: transform .2s, background .2s;
+    }
+    .primary {
+      border: 1px solid var(--orange);
+      background: var(--orange);
+      color: white;
+    }
+    .primary:hover {
+      background: #c76340;
+      transform: translateY(-1px);
+    }
+    .primary:disabled {
+      opacity: .48;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid #cdd5d7;
+    }
+    .secondary:hover { background: #f3f5f4; }
+    .danger {
+      background: var(--red-pale);
+      color: var(--red);
+      border: 1px solid #f3c6c2;
+    }
+    .danger:hover { background: #fadbd8; }
+    .primary svg, .secondary svg, .danger svg {
+      width: 18px;
+      height: 18px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 16px;
+    }
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .trainee-banner {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .trainee-banner strong { color: var(--navy); }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .quiz-top .count {
+      color: var(--orange);
+      font-family: "Prompt", sans-serif;
+    }
+    .progress {
+      background: #e7e6e1;
+      height: 9px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+    .progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 20px;
+      transition: width .25s;
+    }
+    .question-card, .result-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 15px 45px rgba(28,45,54,.05);
+      padding: clamp(22px, 5vw, 40px);
+    }
+    .question-topic {
+      display: inline-block;
+      background: var(--orange-pale);
+      color: #a75335;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .question-card h2 { margin-bottom: 22px; }
+    .choices {
+      display: grid;
+      gap: 12px;
+    }
+    .choice {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border: 1.5px solid #dfe3e1;
+      background: #fff;
+      color: var(--navy);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+    .choice:hover {
+      border-color: var(--orange);
+      background: #fffaf6;
+    }
+    .choice.selected {
+      border-color: var(--orange);
+      background: var(--orange-pale);
+      box-shadow: 0 0 0 2px rgba(218,119,83,.12);
+    }
+    .choice-letter {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #f1f3f2;
+      font-family: "Prompt", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .choice.selected .choice-letter {
+      background: var(--orange);
+      color: #fff;
+    }
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 25px;
+    }
+    .result-hero {
+      text-align: center;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .score-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 0 auto 22px;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 10px #edf1ef;
+    }
+    .score-ring strong {
+      font-family: "Prompt", sans-serif;
+      font-size: 42px;
+      line-height: 1.1;
+    }
+    .score-ring span {
+      font-size: 14px;
+      color: #c3d0d4;
+    }
+    .result-hero p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sync-status.saving { background: var(--orange-pale); color: #a75335; }
+    .sync-status.saved { background: var(--green-pale); color: var(--green); }
+    .sync-status.error { background: var(--red-pale); color: var(--red); }
+    .summary-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+    .summary-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .summary-box-title {
+      font-family: "Prompt", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px 20px;
+      font-size: 15px;
+    }
+    .summary-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .summary-item strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .export-bar button {
+      font-size: 14px;
+      padding: 9px 16px;
+      min-height: 42px;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--green);
+      background: var(--green-pale);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .review-heading {
+      margin: 30px 0 16px;
+      font-size: 22px;
+    }
+    .review-item {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .review-head {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .review-item h3 {
+      font-size: 17px;
+      margin: 0 0 10px;
+    }
+    .status {
+      flex: none;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 30px;
+      padding: 4px 10px;
+    }
+    .status.correct {
+      color: var(--green);
+      background: var(--green-pale);
+    }
+    .status.wrong {
+      color: #a75335;
+      background: var(--orange-pale);
+    }
+    .review-item p {
+      margin: 4px 0;
+      font-size: 15px;
+    }
+    .review-item .explain {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .source {
+      max-width: 820px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .source a {
+      color: #9d553d;
+      text-decoration: underline;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px max(24px, calc((100vw - 1060px)/2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .admin-trigger {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .2s;
+    }
+    .admin-trigger:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: #fff;
+    }
+    .admin-trigger svg {
+      width: 14px;
+      height: 14px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16,38,56,.62);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,.28);
+      overflow: hidden;
+    }
+    .modal-card.login-card {
+      max-width: 430px;
+    }
+    .modal-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .sheet-link-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-pale);
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sheet-link-badge:hover {
+      text-decoration: underline;
+    }
+    .icon-btn {
+      background: #f3f5f4;
+      border: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+    }
+    .icon-btn:hover { background: #e6eae8; }
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stat-card strong {
+      font-family: "Prompt", sans-serif;
+      font-size: 24px;
+      color: var(--navy);
+    }
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .admin-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+    .admin-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .admin-toolbar select,
+    .admin-toolbar input {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #d5dbd9;
+      font-size: 14px;
+      background: #fff;
+    }
+    .admin-toolbar select { min-width: 210px; }
+    .admin-toolbar input { min-width: 220px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      background: #f6f4ee;
+      font-family: "Prompt", sans-serif;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    tr:last-child td { border-bottom: 0; }
+    .score-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .score-pill.high { background: var(--green-pale); color: var(--green); }
+    .score-pill.mid { background: var(--orange-pale); color: #a75335; }
+    .score-pill.low { background: var(--red-pale); color: var(--red); }
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-btn {
+      border: 1px solid #d5dbd9;
+      background: #fff;
+      color: var(--navy);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:hover {
+      border-color: var(--orange);
+      background: var(--orange-pale);
+    }
+    .mini-btn.del:hover {
+      border-color: var(--red);
+      background: var(--red-pale);
+      color: var(--red);
+    }
+    .admin-settings {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .admin-settings-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .admin-settings h4 {
+      margin: 0;
+      font-family: "Prompt", sans-serif;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pw-change-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .pw-change-row input {
+      padding: 8px 12px;
+      border: 1.5px solid #d5dbd9;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .modal-foot {
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spin {
+      animation: spin 1s linear infinite;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 780px) {
+      .site-header { padding: 14px 18px; }
+      .header-label { display: none; }
+      main { padding: 28px 16px 50px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 20px; }
+      .intro-art { min-height: 200px; order: -1; margin-top: 0; }
+      .art-sheet { transform: rotate(-7deg) scale(.75); }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full-span { grid-column: auto; }
+      .quiz-actions { flex-wrap: wrap; }
+      .quiz-actions button { flex: 1; }
+      .review-head { flex-direction: column; gap: 4px; }
+      footer { justify-content: center; text-align: center; }
+    }
+    @media print {
+      .site-header, .quiz-actions, .export-bar, .result-actions, .source, footer, .modal-backdrop, .sync-status {
+        display: none !important;
+      }
+      body { background: #fff; font-size: 14px; }
+      main { padding: 0; max-width: 100%; }
+      .result-card { border: 0; box-shadow: none; padding: 0; }
+      .review-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark"><i data-lucide="clipboard-check" aria-hidden="true"></i></span>
+      <span>THAI LABOUR STANDARD</span>
+    </div>
+    <div class="header-right">
+      <div id="header-label" class="header-label">เรียนรู้ · ทบทวน · ทดสอบความเข้าใจ</div>
+      <div class="language-toggle" role="group" aria-label="Language / ဘာသာစကား / ภาษา">
+        <button id="lang-th" type="button" aria-pressed="true" lang="th">ไทย</button>
+        <button id="lang-my" type="button" aria-pressed="false" lang="my">မြန်မာ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- INTRO & REGISTRATION SCREEN -->
+    <section id="intro-screen">
+      <div class="intro-grid">
+        <div>
+          <div id="intro-eyebrow" class="eyebrow">แบบทดสอบความรู้</div>
+          <h1 id="intro-title">ระบบมาตรฐาน<br>แรงงานไทย 8001-2563</h1>
+          <p id="intro-lead" class="lead">ทบทวนข้อกำหนด 4.3–4.14 ของมาตรฐานแรงงานไทย และผู้แทนฝ่ายบริหาร (LMR) ผ่านคำถาม 12 ข้อ</p>
+          <div class="info-row">
+            <span class="pill"><i data-lucide="list-checks" aria-hidden="true"></i><span id="info-questions">12 คำถาม</span></span>
+            <span class="pill"><i data-lucide="circle-check" aria-hidden="true"></i><span id="info-options">ข้อละ 4 ตัวเลือก</span></span>
+            <span class="pill"><i data-lucide="file-spreadsheet" aria-hidden="true"></i><span id="info-review">สรุปคะแนนรายบุคคล</span></span>
+          </div>
+
+          <form id="trainee-form" class="trainee-form" novalidate>
+            <div class="form-section-title">
+              <i data-lucide="user-check" aria-hidden="true"></i>
+              <span id="form-heading">ข้อมูลผู้เข้าอบรม (กรุณากรอกให้ครบก่อนเริ่มทำแบบทดสอบ)</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="input-emp-id"><span id="label-emp-id">รหัสพนักงาน</span> <span class="req">*</span></label>
+                <input type="text" id="input-emp-id" class="form-control" placeholder="ระบุรหัสพนักงาน" required>
+              </div>
+              <div class="form-group">
+                <label for="input-name"><span id="label-name">ชื่อ-สกุล</span> <span class="req">*</span></label>
+                <input type="text" id="input-name" class="form-control" placeholder="ระบุชื่อ-นามสกุล" required>
+              </div>
+              <div class="form-group">
+                <label for="input-dept"><span id="label-dept">แผนก/ฝ่าย</span> <span class="req">*</span></label>
+                <select id="input-dept" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label for="input-company"><span id="label-company">สังกัดบริษัท</span> <span class="req">*</span></label>
+                <select id="input-company" class="form-control" required></select>
+              </div>
+              <div class="form-group full-span">
+                <label for="input-date"><span id="label-date">วันที่อบรม</span> <span class="req">*</span></label>
+                <input type="date" id="input-date" class="form-control" required>
+              </div>
+            </div>
+            <div id="form-error" class="form-error" hidden>
+              <i data-lucide="alert-circle" style="width:16px;height:16px"></i>
+              <span id="form-error-text">กรุณากรอกข้อมูลผู้เข้าอบรมให้ครบทุกช่องก่อนเริ่มทำแบบทดสอบ</span>
+            </div>
+          </form>
+
+          <button id="start-button" class="primary" type="button">
+            <span id="start-label">เริ่มทำแบบทดสอบ</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+          <p id="intro-note" class="note">เลือกคำตอบให้ครบทั้ง 12 ข้อ แล้วดูคะแนน คำอธิบาย และดาวน์โหลดไฟล์สรุปผลได้ทันที</p>
+        </div>
+
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-sheet">
+            <i data-lucide="badge-check" style="width:43px;height:43px"></i>
+            <div class="line short"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line short"></div>
+            <div class="line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="quiz-shell" hidden aria-live="polite">
+      <div id="quiz-trainee-banner" class="trainee-banner"></div>
+      <div class="quiz-top">
+        <span id="quiz-label">แบบทดสอบความรู้</span>
+        <span id="question-count" class="count"></span>
+      </div>
+      <div id="progress-track" class="progress" role="progressbar" aria-label="ความคืบหน้าแบบทดสอบ" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="question-card">
+        <span id="question-topic" class="question-topic"></span>
+        <h2 id="question-title"></h2>
+        <div id="choices" class="choices" role="group" aria-label="ตัวเลือกคำตอบ"></div>
+        <div class="quiz-actions">
+          <button id="back-button" class="secondary" type="button">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span id="back-label">ข้อก่อนหน้า</span>
+          </button>
+          <button id="next-button" class="primary" type="button">
+            <span id="next-label">ข้อถัดไป</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN (PRIVATE TO INDIVIDUAL) -->
+    <section id="result-screen" class="quiz-shell" hidden>
+      <div class="result-card">
+        <div class="result-hero">
+          <div class="score-ring">
+            <strong id="score-value"></strong>
+            <span id="score-total">จาก 12 คะแนน</span>
+          </div>
+          <div id="result-eyebrow" class="eyebrow">ทำแบบทดสอบเสร็จแล้ว</div>
+          <h2 id="result-title"></h2>
+          <p id="result-subtitle"></p>
+          <div id="sync-status-badge" class="sync-status saving" hidden></div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-box-header">
+            <h3 class="summary-box-title">
+              <i data-lucide="file-check-2" style="width:18px;height:18px;color:var(--orange)"></i>
+              <span id="summary-heading">สรุปผลการทดสอบรายบุคคล</span>
+            </h3>
+            <span class="privacy-badge">
+              <i data-lucide="lock" style="width:13px;height:13px"></i>
+              <span id="privacy-note">แสดงเฉพาะข้อมูลของคุณ</span>
+            </span>
+          </div>
+          <div class="summary-grid" id="summary-grid"></div>
+          <div class="export-bar">
+            <button id="download-single-csv" class="primary" type="button">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span id="btn-dl-single">ดาวน์โหลดสรุปคะแนน (CSV)</span>
+            </button>
+            <button id="print-result-btn" class="secondary" type="button">
+              <i data-lucide="printer" aria-hidden="true"></i>
+              <span id="btn-print">พิมพ์ / บันทึก PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <h2 id="review-heading" class="review-heading">เฉลยและคำอธิบาย</h2>
+        <div id="review-list"></div>
+
+        <div class="result-actions">
+          <button id="restart-button" class="primary" type="button">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span id="restart-label">ทำแบบทดสอบอีกครั้ง (คนเดิม)</span>
+          </button>
+          <button id="new-person-button" class="secondary" type="button">
+            <i data-lucide="user-plus" aria-hidden="true"></i>
+            <span id="new-person-label">ผู้เข้าอบรมคนถัดไป</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <p class="source">
+      <span id="source-prefix">เนื้อหาอ้างอิงตามข้อกำหนด 4.3–4.14 ของ</span>
+      <a id="source-link" href="https://www.magnecomp.tdk.com/Document/TH_Labor/Thai_Labor_Standard_th.pdf" target="_blank" rel="noopener noreferrer">มาตรฐานแรงงานไทย มรท. 8001-2563</a>
+      <span id="source-suffix">และข้อมูลผู้แทนฝ่ายบริหาร (LMR) ขององค์กร</span>
+    </p>
+  </main>
+
+  <footer>
+    <span id="page-footer">แบบทดสอบระบบมาตรฐานแรงงานไทย 8001-2563</span>
+    <button id="open-admin-login-btn" class="admin-trigger" type="button">
+      <i data-lucide="shield-lock" aria-hidden="true"></i>
+      <span id="admin-trigger-label">สำหรับเจ้าหน้าที่ (Admin)</span>
+    </button>
+  </footer>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="admin-login-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card login-card">
+      <div class="modal-head">
+        <h3 id="login-modal-title">
+          <i data-lucide="lock" style="width:20px;height:20px;color:var(--orange)"></i>
+          <span id="login-heading">เข้าสู่ระบบเจ้าหน้าที่</span>
+        </h3>
+        <button id="close-login-btn" class="icon-btn" type="button" aria-label="ปิด">
+          <i data-lucide="x" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+      <form id="admin-login-form" class="modal-body" novalidate>
+        <p id="login-desc" style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+          สงวนสิทธิ์เฉพาะเจ้าหน้าที่ผู้รับผิดชอบ กรุณากรอกรหัสผ่านเพื่อดูผลคะแนนผู้เข้าอบรมทั้งหมด
+        </p>
+        <div class="form-group">
+          <label for="admin-password-input" id="login-pw-label">รหัสผ่านเจ้าหน้าที่</label>
+          <input type="password" id="admin-password-input" class="form-control" placeholder="กรอกรหัสผ่าน" autocomplete="current-password">
+        </div>
+        <div id="login-error" class="form-error" hidden>
+          <i data-lucide="alert-circle" style="width:15px;height:15px"></i>
+          <span id="login-error-text">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+          <button id="cancel-login-btn" class="secondary" type="button" style="min-height:42px;padding:8px 16px;">ยกเลิก</button>
+          <button id="submit-login-btn" class="primary" type="submit" style="min-height:42px;padding:8px 18px;">เข้าสู่ระบบ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN RECORDS MODAL (UNLOCKED ONLY WITH PASSWORD) -->
+  <div id="records-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">
+          <i data-lucide="shield-check" style="width:21px;height:21px;color:var(--green)"></i>
+          <span id="modal-heading">ระบบจัดการผลคะแนนผู้เข้าอบรม (Admin)</span>
+          <a href="https://docs.google.com/spreadsheets/d/1LQ3xyXsalnrWk9ZL-X4oitVW7ePiSaNEhSAMyzfB8Yw/edit" target="_blank" rel="noopener noreferrer" class="sheet-link-badge">
+            <i data-lucide="external-link" style="width:13px;height:13px"></i>
+            เปิด Google Sheets
+          </a>
+        </h3>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="ปิดหน้าต่างและล็อกระบบ">
+          <i data-lucide="x" style="width:20px;height:20px"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="admin-stats" id="admin-stats"></div>
+
+        <div class="admin-toolbar">
+          <div class="admin-filters">
+            <select id="filter-company" aria-label="กรองตามสังกัดบริษัท">
+              <option value="ALL">ทุกบริษัท (ทั้งหมด)</option>
+              <option value="บริษัท บิ๊ค คอร์ปอเรชั่น จำกัด">บริษัท บิ๊ค คอร์ปอเรชั่น จำกัด</option>
+              <option value="บริษัท บิ๊ค เคมิคอล จำกัด">บริษัท บิ๊ค เคมิคอล จำกัด</option>
+              <option value="บริษัท เจบีเอฟ จำกัด">บริษัท เจบีเอฟ จำกัด</option>
+              <option value="บริษัท ฟาร์มาเทค จำกัด">บริษัท ฟาร์มาเทค จำกัด</option>
+            </select>
+            <input type="text" id="filter-search" placeholder="ค้นหารหัสพนักงาน, ชื่อ-สกุล หรือ แผนก...">
+          </div>
+          <div class="admin-actions-right">
+            <button id="refresh-sheet-btn" class="secondary" type="button" style="min-height:42px;padding:8px 14px;font-size:14px;">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>รีเฟรชข้อมูล</span>
+            </button>
+            <button id="export-all-csv-btn" class="primary" type="button" style="min-height:42px;padding:8px 16px;font-size:14px;">
+              <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+              <span id="btn-export-all">ดาวน์โหลดสรุปคะแนนทั้งหมด (CSV)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="records-container"></div>
+
+        <div class="admin-settings">
+          <div class="admin-settings-head">
+            <h4>
+              <i data-lucide="key-round" style="width:16px;height:16px;color:var(--orange)"></i>
+              <span id="pw-settings-title">เปลี่ยนรหัสผ่านเจ้าหน้าที่</span>
+            </h4>
+            <button id="toggle-pw-form-btn" class="mini-btn" type="button">ตั้งค่ารหัสผ่านใหม่</button>
+          </div>
+          <div id="pw-change-panel" hidden>
+            <div class="pw-change-row">
+              <input type="password" id="old-admin-pw" placeholder="รหัสผ่านเดิม">
+              <input type="password" id="new-admin-pw" placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)">
+              <input type="password" id="confirm-admin-pw" placeholder="ยืนยันรหัสผ่านใหม่">
+              <button id="save-new-pw-btn" class="primary" type="button" style="min-height:38px;padding:6px 14px;font-size:14px;">บันทึกรหัสผ่าน</button>
+            </div>
+            <p id="pw-change-msg" style="font-size:13px;margin:8px 0 0;"></p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="clear-records-btn" class="danger" type="button" style="min-height:40px;padding:8px 14px;font-size:14px;">
+          <i data-lucide="trash-2" aria-hidden="true"></i>
+          <span id="btn-clear-all">ล้างข้อมูลทั้งหมด</span>
+        </button>
+        <button id="close-modal-btn-2" class="secondary" type="button" style="min-height:40px;padding:8px 18px;font-size:14px;">
+          <i data-lucide="log-out" aria-hidden="true"></i>
+          <span id="btn-close-modal">ออกจากระบบ Admin</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // วาง URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้
+    // =========================================================================
+    const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzDE2r2dfR9a2sERhNf86Fo5LQxY9SvqraEdKI3aZIga4o4IDv7CIZTKmQ6Wif057mBAw/exec";
+
+    const departments = [
+      { th: "บริหารทรัพยากรบุคคล", my: "လူ့စွမ်းအားအရင်းအမြစ် စီမံခန့်ခွဲရေးဌာန" },
+      { th: "พัฒนาทรัพยากรบุคคล", my: "လူ့စွမ်းအားအရင်းအမြစ် ဖွံ့ဖြိုးတိုးတက်ရေးဌာန" },
+      { th: "บัญชี", my: "စာရင်းကိုင်ဌာန" },
+      { th: "การเงิน", my: "ဘဏ္ဍာရေးဌာန" },
+      { th: "ต้นทุน", my: "ကုန်ကျစရိတ် စာရင်းအင်းဌာန" },
+      { th: "ประสานงานขายธุรกิจอาหารสัตว์", my: "တိရစ္ဆာန်အစာလုပ်ငန်း အရောင်းညှိနှိုင်းရေးဌာန" },
+      { th: "ประสานงานขายธุรกิจยาและธุรกิจอื่น", my: "ဆေးဝါးနှင့် အခြားလုပ်ငန်း အရောင်းညှိနှိုင်းရေးဌာန" },
+      { th: "ผลิต", my: "ထုတ်လုပ်ရေးဌာန" },
+      { th: "ออกแบบศิลป์", my: "ဂရပ်ဖစ်နှင့် အနုပညာဒီဇိုင်းဌာန" },
+      { th: "เลขานุการบริษัท", my: "ကုမ္ပဏီ အတွင်းရေးမှူးဌာန" },
+      { th: "ขายและการตลาดธุรกิจยาและธุรกิจอื่น", my: "ဆေးဝါးနှင့် အခြားလုပ်ငန်း အရောင်းနှင့် ဈေးကွက်ရှာဖွေရေးဌာန" },
+      { th: "ขายและการตลาดธุรกิจอาหารสัตว์", my: "တိရစ္ဆာန်အစာလုပ်ငန်း အရောင်းနှင့် ဈေးကွက်ရှာဖွေရေးဌာန" },
+      { th: "คลังสินค้า", my: "ကုန်ပစ္စည်းသိုလှောင်ရုံဌာန" },
+      { th: "คลังวัตถุดิบ", my: "ကုန်ကြမ်းသိုလှောင်ရုံဌာန" },
+      { th: "วิศวกรรม", my: "အင်ဂျင်နီယာဌာန" },
+      { th: "การเลี้ยงสัตว์", my: "တိရစ္ဆာန်မွေးမြူရေးဌာန" },
+      { th: "ควบคุมคุณภาพ", my: "အရည်အသွေးထိန်းချုပ်ရေးဌာန" },
+      { th: "ประกันคุณภาพ", my: "အရည်အသွေးအာမခံချက်ဌာန" },
+      { th: "เทคโนโลยีสารสนเทศ", my: "သတင်းအချက်အလက်နည်းပညာဌာန" },
+      { th: "ระบบงานโครงสร้างพื้นฐาน", my: "အခြေခံအဆောက်အအုံစနစ်ဌာန" },
+      { th: "จัดซื้อธุรกิจอาหารสัตว์และธุรกิจปศุสัตว์", my: "တိရစ္ဆာန်အစာနှင့် မွေးမြူရေးလုပ်ငန်း ဝယ်ယူရေးဌာန" },
+      { th: "จัดซื้อธุรกิจยา", my: "ဆေးဝါးလုပ်ငန်း ဝယ်ယူရေးဌာန" },
+      { th: "จัดซื้อ-จัดจ้าง", my: "ဝယ်ယူရေးနှင့် ကန်ထရိုက်စီမံခန့်ခွဲရေးဌာန" },
+      { th: "สนับสนุนคณะทำงานกลาง", my: "ဗဟိုလုပ်ငန်းအဖွဲ့ ပံ့ပိုးကူညီရေးဌာန" },
+      { th: "ทะเบียนอาหารสัตว์", my: "တိရစ္ဆာန်အစာ မှတ်ပုံတင်ရေးဌာန" },
+      { th: "ทะเบียนผลิตภัณฑ์อื่น", my: "အခြားထုတ်ကုန်များ မှတ်ပုံတင်ရေးဌာန" },
+      { th: "ทะเบียนยา", my: "ဆေးဝါး မှတ်ပုံတင်ရေးဌာန" },
+      { th: "สนับสนุนดิจิทัล", my: "ဒစ်ဂျစ်တယ် ပံ့ပိုးကူညီရေးဌာန" },
+      { th: "พัฒนาซอฟแวร์", my: "ဆော့ဖ်ဝဲဖွံ့ဖြိုးတိုးတက်ရေးဌာန" },
+      { th: "ตรวจสอบภายใน", my: "ဌာနတွင်း စာရင်းစစ်ဆေးရေးဌာန" },
+      { th: "นำเข้า-ส่งออก", my: "သွင်းကုန်-ပို့ကုန်ဌာန" },
+      { th: "จัดซื้อต่างประเทศ", my: "ပြည်ပဝယ်ယူရေးဌာန" },
+      { th: "คลังกระจายสินค้า", my: "ကုန်ပစ္စည်းဖြန့်ဖြူးရေး သိုလှောင်ရုံဌာန" },
+      { th: "จัดส่งสินค้า", my: "ကုန်ပစ္စည်းပို့ဆောင်ရေးဌာန" },
+      { th: "วิจัยและพัฒนา", my: "သုတေသနနှင့် ဖွံ့ဖြိုးတိုးတက်ရေးဌာန" },
+      { th: "หน่วยงานความปลอดภัย", my: "လုပ်ငန်းခွင်ဘေးအန္တရာယ်ကင်းရှင်းရေးဌာန" },
+      { th: "สุขภาพสัตว์และวิเคราะห์ประสิทธิภาพ", my: "တိရစ္ဆာန်ကျန်းမာရေးနှင့် စွမ်းဆောင်ရည်ဆန်းစစ်ရေးဌာန" },
+      { th: "การจัดการโครงการและการจัดจำหน่ายสัตว์", my: "စီမံကိန်းစီမံခန့်ခွဲမှုနှင့် တိရစ္ဆာန်ဖြန့်ဖြူးရောင်းချရေးဌာန" },
+      { th: "ระบบความปลอดภัยทางชีวภาพ", my: "ဇီဝလုံခြုံရေးစနစ်ဌာန" }
+    ];
+
+    const companies = [
+      { th: "บริษัท บิ๊ค คอร์ปอเรชั่น จำกัด", my: "บริษัท บิ๊ค คอร์ปอเรชั่น จำกัด (BIC Corporation)" },
+      { th: "บริษัท บิ๊ค เคมิคอล จำกัด", my: "บริษัท บิ๊ค เคมิคอล จำกัด (BIC Chemical)" },
+      { th: "บริษัท เจบีเอฟ จำกัด", my: "บริษัท เจบีเอฟ จำกัด (JBF)" },
+      { th: "บริษัท ฟาร์มาเทค จำกัด", my: "บริษัท ฟาร์มาเทค จำกัด (Pharmatech)" }
+    ];
+
+    const questions = [
+      {
+        topic: "ข้อ 4.3 · การบังคับใช้แรงงาน",
+        q: "ข้อใดสอดคล้องกับข้อกำหนดเรื่องการบังคับใช้แรงงาน?",
+        options: [
+          "ยึดเอกสารประจำตัวของลูกจ้างทุกคนไว้จนสิ้นสุดสัญญา",
+          "เรียกเงินประกันจากลูกจ้างทุกคนก่อนเริ่มงาน",
+          "ไม่ใช้แรงงานบังคับและไม่ยึดเอกสารประจำตัวเป็นเงื่อนไขการทำงาน เว้นแต่กฎหมายยกเว้น",
+          "ห้ามลูกจ้างลาออกไม่ว่ากรณีใด"
+        ],
+        answer: 2,
+        explain: "ข้อ 4.3 ไม่ให้ใช้หรือสนับสนุนแรงงานบังคับ และไม่ให้เรียกหลักประกันหรือยึดเอกสารประจำตัวเป็นเงื่อนไขการทำงาน เว้นแต่กฎหมายยกเว้น"
+      },
+      {
+        topic: "ข้อ 4.4 · ค่าตอบแทน",
+        q: "สถานประกอบกิจการควรปฏิบัติอย่างไรในการจ่ายค่าตอบแทน?",
+        options: [
+          "จ่ายค่าจ้างเมื่อสะดวกโดยไม่ต้องแจ้งรายละเอียด",
+          "จ่ายไม่น้อยกว่าที่กฎหมายกำหนดตามกำหนดเวลา พร้อมแจ้งรายละเอียดค่าตอบแทนแต่ละงวดเป็นลายลักษณ์อักษร",
+          "หักค่าจ้างได้ทุกกรณีโดยไม่ต้องอ้างกฎหมาย",
+          "จ่ายค่าล่วงเวลาตามความสมัครใจของนายจ้างเท่านั้น"
+        ],
+        answer: 1,
+        explain: "ข้อ 4.4 กำหนดให้จ่ายค่าจ้างและค่าทำงานเกินเวลาหรือวันหยุดไม่น้อยกว่ากฎหมาย จ่ายตามกำหนด และแจ้งรายละเอียดค่าตอบแทนเป็นลายลักษณ์อักษร"
+      },
+      {
+        topic: "ข้อ 4.5–4.6 · เวลาทำงานและวันหยุด",
+        q: "จากหัวข้อเรื่องการทำงานล่วงเวลาและวันหยุดในแบบทดสอบอบรม ข้อใดสอดคล้องกับมาตรฐานแรงงานไทย?",
+        options: [
+          "ให้ทำงานล่วงเวลาได้ไม่จำกัดหากมีงานเร่ง",
+          "ให้วันหยุดเฉพาะลูกจ้างที่ทำงานครบ 5 ปี",
+          "จัดเวลาทำงานและเวลาพักตามกฎหมาย แต่ไม่ต้องจัดวันหยุด",
+          "กำหนดเวลาทำงานและเวลาพักตามกฎหมาย และจัดวันหยุดกับสิทธิลาไม่น้อยกว่าที่กฎหมายกำหนด"
+        ],
+        answer: 3,
+        explain: "ข้อ 4.5 ครอบคลุมชั่วโมงทำงานและเวลาพัก ส่วนข้อ 4.6 ครอบคลุมวันหยุดประจำสัปดาห์ วันหยุดตามประเพณี วันหยุดพักผ่อนประจำปี และสิทธิลา"
+      },
+      {
+        topic: "ข้อ 4.7 · การเลือกปฏิบัติ",
+        q: "ข้อใดเป็นการปฏิบัติที่สอดคล้องกับหลักไม่เลือกปฏิบัติ?",
+        options: [
+          "จ่ายค่าตอบแทนอย่างเท่าเทียมโดยไม่เลือกปฏิบัติเพราะเพศ",
+          "ปฏิเสธการเลื่อนตำแหน่งเพราะลูกจ้างตั้งครรภ์",
+          "ให้ค่าจ้างต่างกันเพียงเพราะศาสนาที่นับถือ",
+          "กีดกันผู้สมัครงานเพราะเป็นสมาชิกสหภาพแรงงาน"
+        ],
+        answer: 0,
+        explain: "ข้อ 4.7 ห้ามเลือกปฏิบัติอย่างไม่เป็นธรรมในการจ้างงานและอาชีพ และกำหนดการปฏิบัติอย่างเท่าเทียมด้านค่าจ้างและค่าตอบแทน"
+      },
+      {
+        topic: "ข้อ 4.8–4.9 · วินัยและความรุนแรง",
+        q: "เมื่อต้องดูแลวินัยและป้องกันการคุกคามในที่ทำงาน ข้อใดเหมาะสม?",
+        options: [
+          "หักค่าจ้างเพื่อทำโทษและปล่อยให้ผู้เสียหายจัดการเอง",
+          "ใช้การลงโทษที่กระทบจิตใจเพื่อให้เข็ดหลาบ",
+          "ไม่หักค่าจ้างเป็นโทษทางวินัย และมีมาตรการป้องกันแก้ไขการคุกคามทางเพศและความรุนแรง",
+          "ยอมรับความรุนแรงหากเกิดนอกเวลางาน"
+        ],
+        answer: 2,
+        explain: "ข้อ 4.8 ห้ามหักหรือลดค่าจ้างเพื่อเป็นโทษทางวินัยและห้ามการลงโทษที่ทำร้ายกายหรือใจ ส่วนข้อ 4.9 ให้ป้องกันและแก้ไขการล่วงเกินทางเพศและความรุนแรง"
+      },
+      {
+        topic: "ข้อ 4.10 · การใช้แรงงานเด็ก",
+        q: "หากมีการจ้างแรงงานเด็ก สถานประกอบกิจการควรคำนึงถึงเรื่องใด?",
+        options: [
+          "ให้ทำงานอันตรายได้หากผู้ปกครองยินยอม",
+          "อายุขั้นต่ำ เวลาทำงานและพัก งานหรือสถานที่อันตราย และหลักฐานการจ้างตามกฎหมาย",
+          "ไม่ต้องเก็บหลักฐานการจ้างหากทำงานชั่วคราว",
+          "ให้ทำงานได้ทุกช่วงเวลาโดยไม่มีข้อจำกัด"
+        ],
+        answer: 1,
+        explain: "ข้อ 4.10 มุ่งขจัดการใช้แรงงานเด็กที่ผิดกฎหมาย และหากมีการจ้างต้องคำนึงถึงอายุขั้นต่ำ เวลา งานอันตราย และหลักฐานการจ้าง"
+      },
+      {
+        topic: "ข้อ 4.11 · การใช้แรงงานหญิง",
+        q: "ข้อใดถูกต้องเกี่ยวกับลูกจ้างมีครรภ์หรือให้นมบุตร?",
+        options: [
+          "ลดตำแหน่งได้ทันทีเมื่อทราบว่าตั้งครรภ์",
+          "ให้ทำงานอันตรายได้หากมีอุปกรณ์ป้องกัน",
+          "ไม่นับเวลาพักเพื่อเก็บน้ำนมเป็นเวลาทำงาน",
+          "จัดสภาพแวดล้อมที่ปลอดภัยและไม่ลดสิทธิประโยชน์เพราะเหตุมีครรภ์"
+        ],
+        answer: 3,
+        explain: "ข้อ 4.11 ให้คุ้มครองงานและสภาพแวดล้อมสำหรับลูกจ้างหญิง รวมถึงลูกจ้างมีครรภ์หรือให้นมบุตร และไม่ให้เลิกจ้าง ลดตำแหน่ง หรือสิทธิประโยชน์เพราะมีครรภ์"
+      },
+      {
+        topic: "ข้อ 4.12 · เสรีภาพในการสมาคม",
+        q: "สถานประกอบกิจการควรปฏิบัติอย่างไรต่อสิทธิการรวมตัวของลูกจ้าง?",
+        options: [
+          "เคารพสิทธิจัดตั้งหรือเข้าร่วมองค์กรลูกจ้าง และไม่แทรกแซงกิจกรรมที่ชอบด้วยกฎหมาย",
+          "ห้ามลูกจ้างเข้าร่วมองค์กรลูกจ้างทุกกรณี",
+          "ลงโทษผู้แทนลูกจ้างที่ร่วมเจรจา",
+          "อนุญาตให้รวมตัวได้เฉพาะเมื่อสละสิทธิค่าจ้าง"
+        ],
+        answer: 0,
+        explain: "ข้อ 4.12 คุ้มครองเสรีภาพในการสมาคมและการร่วมเจรจาต่อรอง รวมถึงไม่ปฏิบัติอย่างไม่เป็นธรรมเพราะการใช้สิทธิ"
+      },
+      {
+        topic: "ข้อ 4.13 · ความปลอดภัยในการทำงาน",
+        q: "แนวทางใดสอดคล้องกับข้อกำหนดด้านความปลอดภัยและอาชีวอนามัย?",
+        options: [
+          "ให้ลูกจ้างซื้ออุปกรณ์คุ้มครองส่วนบุคคลเองทั้งหมด",
+          "ปิดข้อมูลอันตรายเพื่อไม่ให้ลูกจ้างกังวล",
+          "ควบคุมอันตราย ฝึกอบรม และจัดอุปกรณ์คุ้มครองส่วนบุคคลที่เหมาะสม",
+          "ให้ทำงานที่ไม่มีมาตรการความปลอดภัยต่อไปเสมอ"
+        ],
+        answer: 2,
+        explain: "ข้อ 4.13 กำหนดให้จัดการอันตราย ให้ข้อมูลและการฝึกอบรมด้านความปลอดภัย และจัดอุปกรณ์คุ้มครองส่วนบุคคลที่เหมาะสม"
+      },
+      {
+        topic: "ข้อ 4.14 · สวัสดิการแรงงาน",
+        q: "ข้อใดเป็นตัวอย่างการจัดสวัสดิการแรงงานตามมาตรฐาน?",
+        options: [
+          "มีน้ำดื่มเฉพาะฝ่ายบริหาร",
+          "จัดน้ำดื่ม ห้องน้ำ และเวชภัณฑ์ให้เพียงพอถูกสุขลักษณะ พร้อมให้สิทธิประโยชน์ประกันสังคม",
+          "ตัดสิทธิประกันสังคมเพื่อเพิ่มกำไร",
+          "จัดที่พักที่ไม่ปลอดภัยหากลูกจ้างไม่เสียค่าเช่า"
+        ],
+        answer: 1,
+        explain: "ข้อ 4.14 ครอบคลุมสิ่งอำนวยความสะดวกที่สะอาดเพียงพอ ที่พักที่ปลอดภัยหากจัดให้ และสิทธิประโยชน์เกี่ยวกับประกันสังคม"
+      },
+      {
+        topic: "ผู้แทนฝ่ายบริหาร · ระบบมาตรฐานแรงงานไทย",
+        q: "ใครคือผู้แทนฝ่ายบริหาร ในระบบมาตรฐานแรงงานไทย ของบริษัท ?",
+        options: [
+          "คุณทวีลาภ แจ่มใส",
+          "คุณจันทรนา จันทร์ทิพย์",
+          "คุณอัญชลี แจ่มใส",
+          "คุณอริศรา สุกแตง"
+        ],
+        answer: 1,
+        explain: "คำตอบที่ถูกต้องคือ ข. คุณจันทรนา จันทร์ทิพย์ ซึ่งเป็นผู้แทนฝ่ายบริหารในระบบมาตรฐานแรงงานไทยของบริษัท"
+      },
+      {
+        topic: "ผู้แทนฝ่ายบริหาร (LMR) · มรท. 8001-2563",
+        q: "ใคร คือ ผู้แทนฝ่ายบริหาร (LMR) ระบบมาตรฐานแรงงานไทย (มรท.8001-2563) ?",
+        options: [
+          "คุณทวีลาภ แจ่มใส",
+          "คุณจันทรนา จันทร์ทิพย์",
+          "คุณอัญชลี แจ่มใส",
+          "คุณอริศรา สุกแตง"
+        ],
+        answer: 3,
+        explain: "คำตอบที่ถูกต้องคือ ง. คุณอริศรา สุกแตง ซึ่งเป็นผู้แทนฝ่ายบริหาร (LMR) ระบบมาตรฐานแรงงานไทย (มรท. 8001-2563)"
+      }
+    ];
+
+    const myQuestions = [
+      {
+        topic: "အပိုဒ် 4.3 · အဓမ္မလုပ်အားခိုင်းစေမှု",
+        q: "အဓမ္မလုပ်အားခိုင်းစေမှုဆိုင်ရာ သတ်မှတ်ချက်နှင့် ကိုက်ညီသောအချက်မှာ မည်သည့်အချက်နည်း။",
+        options: [
+          "စာချုပ်ပြီးဆုံးသည်အထိ အလုပ်သမားအားလုံး၏ ကိုယ်ရေးအထောက်အထားစာရွက်စာတမ်းများကို သိမ်းထားခြင်း",
+          "အလုပ်မစမီ အလုပ်သမားအားလုံးထံမှ အာမခံငွေတောင်းခြင်း",
+          "အဓမ္မလုပ်အား မသုံးဘဲ ဥပဒေအရ ခြွင်းချက်ရှိသည့်အခါမှလွဲ၍ အလုပ်လုပ်ရန် အခြေအနေတစ်ရပ်အဖြစ် ကိုယ်ရေးအထောက်အထားစာရွက်စာတမ်းများကို မသိမ်းထားခြင်း",
+          "မည်သည့်အခြေအနေတွင်မဆို အလုပ်သမားအား အလုပ်ထွက်ခွင့်မပြုခြင်း"
+        ],
+        explain: "အပိုဒ် 4.3 အရ အဓမ္မလုပ်အားကို မသုံးရ၊ အားမပေးရပါ။ ဥပဒေအရ ခြွင်းချက်ရှိသည့်အခါမှလွဲ၍ အလုပ်လုပ်ရန် အခြေအနေတစ်ရပ်အဖြစ် အာမခံငွေတောင်းခြင်း သို့မဟုတ် ကိုယ်ရေးအထောက်အထားစာရွက်စာတမ်းများ သိမ်းထားခြင်း မပြုရပါ။"
+      },
+      {
+        topic: "အပိုဒ် 4.4 · လုပ်ခနှင့် အကျိုးခံစားခွင့်",
+        q: "လုပ်ခပေးချေရာတွင် လုပ်ငန်းသည် မည်သို့ဆောင်ရွက်သင့်သနည်း။",
+        options: [
+          "အသေးစိတ်မပြောဘဲ အဆင်ပြေသည့်အချိန်တွင် လုပ်ခပေးခြင်း",
+          "ဥပဒေသတ်မှတ်ချက်ထက် မနည်းသော လုပ်ခကို သတ်မှတ်ချိန်အတိုင်း ပေးပြီး ပေးချေမှုကာလတိုင်း၏ အသေးစိတ်ကို စာဖြင့် အသိပေးခြင်း",
+          "ဥပဒေကို ကိုးကားရန်မလိုဘဲ မည်သည့်အကြောင်းဖြင့်မဆို လုပ်ခဖြတ်တောက်ခြင်း",
+          "အချိန်ပိုလုပ်ခကို အလုပ်ရှင်ဆန္ဒအပေါ်သာ မူတည်၍ ပေးခြင်း"
+        ],
+        explain: "အပိုဒ် 4.4 အရ ပုံမှန်လုပ်ခနှင့် အချိန်ပို သို့မဟုတ် အားလပ်ရက်အလုပ်လုပ်ခကို ဥပဒေသတ်မှတ်ချက်ထက် မနည်းစေဘဲ သတ်မှတ်ချိန်တွင် ပေးရပြီး လုပ်ခအသေးစိတ်ကို စာဖြင့် အသိပေးရပါမည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.5–4.6 · အလုပ်ချိန်နှင့် အားလပ်ရက်",
+        q: "သင်တန်းစစ်ဆေးမေးခွန်းပါ အချိန်ပိုအလုပ်နှင့် အားလပ်ရက်ဆိုင်ရာ ခေါင်းစဉ်များအရ ထိုင်းအလုပ်သမားစံနှုန်းနှင့် ကိုက်ညီသောအချက်မှာ မည်သည့်အချက်နည်း။",
+        options: [
+          "အရေးပေါ်အလုပ်ရှိပါက အချိန်ပိုကို အကန့်အသတ်မရှိ လုပ်ခိုင်းနိုင်ခြင်း",
+          "လုပ်သက် ၅ နှစ်ပြည့်သူများကိုသာ အားလပ်ရက်ပေးခြင်း",
+          "ဥပဒေအတိုင်း အလုပ်ချိန်နှင့် နားချိန်သတ်မှတ်သော်လည်း အားလပ်ရက်မပေးခြင်း",
+          "ဥပဒေအတိုင်း အလုပ်ချိန်နှင့် နားချိန်သတ်မှတ်ပြီး အားလပ်ရက်နှင့် ခွင့်ရက်များကို ဥပဒေသတ်မှတ်ချက်ထက် မနည်းစေဘဲ ပေးခြင်း"
+        ],
+        explain: "အပိုဒ် 4.5 တွင် အလုပ်ချိန်နှင့် နားချိန်ပါဝင်ပြီး အပိုဒ် 4.6 တွင် အပတ်စဉ်အားလပ်ရက်၊ ရိုးရာအားလပ်ရက်၊ နှစ်စဉ်အနားယူခွင့်နှင့် ခွင့်ရက်အခွင့်အရေးများ ပါဝင်ပါသည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.7 · ခွဲခြားဆက်ဆံမှု",
+        q: "ခွဲခြားဆက်ဆံမှုမပြုရေးမူနှင့် ကိုက်ညီသောအချက်မှာ မည်သည့်အချက်နည်း။",
+        options: [
+          "ကျား၊ မ အပေါ်မူတည်၍ ခွဲခြားခြင်းမရှိဘဲ လုပ်ခနှင့် အကျိုးခံစားခွင့်များကို တန်းတူပေးခြင်း",
+          "ကိုယ်ဝန်ရှိသောကြောင့် ရာထူးတိုးပေးရန် ငြင်းဆန်ခြင်း",
+          "ဘာသာရေးကြောင့်သာ လုပ်ခကွာခြားစွာပေးခြင်း",
+          "အလုပ်သမားသမဂ္ဂဝင်ဖြစ်သောကြောင့် အလုပ်လျှောက်သူကို ဖယ်ထုတ်ခြင်း"
+        ],
+        explain: "အပိုဒ် 4.7 အရ အလုပ်ခန့်ထားမှုနှင့် အသက်မွေးဝမ်းကျောင်းတွင် မတရားခွဲခြားဆက်ဆံခြင်း မပြုရဘဲ လုပ်ခနှင့် အကျိုးခံစားခွင့်များတွင် တန်းတူဆက်ဆံရပါမည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.8–4.9 · စည်းကမ်းနှင့် အကြမ်းဖက်မှု",
+        q: "လုပ်ငန်းခွင်စည်းကမ်းထိန်းသိမ်းပြီး နှောင့်ယှက်မှုကို ကာကွယ်ရာတွင် မည်သည့်အချက်က သင့်လျော်သနည်း။",
+        options: [
+          "ဒဏ်ခတ်ရန် လုပ်ခဖြတ်ပြီး ထိခိုက်သူကို ကိုယ်တိုင်ဖြေရှင်းစေခြင်း",
+          "သင်ခန်းစာရစေရန် စိတ်ပိုင်းဆိုင်ရာ ထိခိုက်စေသည့် ဒဏ်ခတ်မှု အသုံးပြုခြင်း",
+          "စည်းကမ်းဒဏ်အဖြစ် လုပ်ခမဖြတ်ဘဲ လိင်ပိုင်းဆိုင်ရာ နှောင့်ယှက်မှုနှင့် အကြမ်းဖက်မှုကို ကာကွယ်ဖြေရှင်းရန် စီမံချက်ထားရှိခြင်း",
+          "အလုပ်ချိန်ပြင်ပတွင် ဖြစ်ပါက အကြမ်းဖက်မှုကို လက်ခံခြင်း"
+        ],
+        explain: "အပိုဒ် 4.8 အရ စည်းကမ်းဒဏ်အဖြစ် လုပ်ခဖြတ်ခြင်း၊ လျှော့ခြင်းနှင့် ရုပ်ပိုင်း သို့မဟုတ် စိတ်ပိုင်း ထိခိုက်စေသော ဒဏ်ခတ်မှုကို တားမြစ်ထားသည်။ အပိုဒ် 4.9 အရ လိင်ပိုင်းဆိုင်ရာ နှောင့်ယှက်မှုနှင့် အကြမ်းဖက်မှုကို ကာကွယ်ဖြေရှင်းရပါမည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.10 · ကလေးလုပ်သား",
+        q: "ကလေးလုပ်သားကို ခန့်ထားပါက လုပ်ငန်းသည် မည်သည့်အချက်များကို ထည့်သွင်းစဉ်းစားရမည်နည်း။",
+        options: [
+          "မိဘသဘောတူပါက အန္တရာယ်ရှိသောအလုပ် လုပ်စေခြင်း",
+          "ဥပဒေအရ အနည်းဆုံးအသက်၊ အလုပ်ချိန်နှင့် နားချိန်၊ အန္တရာယ်ရှိသော အလုပ် သို့မဟုတ် နေရာနှင့် အလုပ်ခန့်ထားမှုမှတ်တမ်းများကို စိစစ်ခြင်း",
+          "ယာယီအလုပ်ဖြစ်ပါက အလုပ်ခန့်ထားမှုမှတ်တမ်း မထားခြင်း",
+          "အချိန်ကန့်သတ်ချက်မရှိဘဲ မည်သည့်အချိန်မဆို လုပ်ခိုင်းခြင်း"
+        ],
+        explain: "အပိုဒ် 4.10 သည် ဥပဒေနှင့်မညီသော ကလေးလုပ်သားအသုံးပြုမှုကို ပပျောက်စေရန် ရည်ရွယ်သည်။ ခန့်ထားပါက အနည်းဆုံးအသက်၊ အလုပ်ချိန်၊ အန္တရာယ်ရှိသောအလုပ်နှင့် အလုပ်ခန့်ထားမှုမှတ်တမ်းများကို ထည့်သွင်းစဉ်းစားရပါမည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.11 · အမျိုးသမီးလုပ်သား",
+        q: "ကိုယ်ဝန်ဆောင် သို့မဟုတ် နို့တိုက်နေသော အလုပ်သမားအကြောင်း မှန်ကန်သောအချက်မှာ မည်သည့်အချက်နည်း။",
+        options: [
+          "ကိုယ်ဝန်ရှိကြောင်း သိသည်နှင့် ရာထူးလျှော့ချခြင်း",
+          "အကာအကွယ်ပစ္စည်းရှိပါက အန္တရာယ်ရှိသောအလုပ် လုပ်စေခြင်း",
+          "မိခင်နို့ညှစ်ရန် နားချိန်ကို အလုပ်ချိန်အဖြစ် မတွက်ခြင်း",
+          "လုံခြုံသောလုပ်ငန်းခွင်စီစဉ်ပြီး ကိုယ်ဝန်ရှိသောကြောင့် အခွင့်အရေးများ မလျှော့ချခြင်း"
+        ],
+        explain: "အပိုဒ် 4.11 အရ ကိုယ်ဝန်ဆောင် သို့မဟုတ် နို့တိုက်နေသော အမျိုးသမီးလုပ်သားများအတွက် အလုပ်နှင့် လုပ်ငန်းခွင်အခြေအနေကို ကာကွယ်ပေးရပြီး ကိုယ်ဝန်ရှိသောကြောင့် အလုပ်ထုတ်ခြင်း၊ ရာထူး သို့မဟုတ် အကျိုးခံစားခွင့် လျှော့ချခြင်း မပြုရပါ။"
+      },
+      {
+        topic: "အပိုဒ် 4.12 · အသင်းအဖွဲ့ဖွဲ့စည်းခွင့်",
+        q: "အလုပ်သမားများ၏ စုဖွဲ့ခွင့်နှင့်ပတ်သက်၍ လုပ်ငန်းသည် မည်သို့ဆောင်ရွက်သင့်သနည်း။",
+        options: [
+          "အလုပ်သမားအဖွဲ့အစည်း တည်ထောင်ရန် သို့မဟုတ် ပါဝင်ရန် အခွင့်အရေးကို လေးစားပြီး ဥပဒေနှင့်ညီသော လှုပ်ရှားမှုများတွင် ဝင်ရောက်မစွက်ဖက်ခြင်း",
+          "အလုပ်သမားအဖွဲ့အစည်းတွင် ပါဝင်ခြင်းကို အခြေအနေတိုင်း၌ တားမြစ်ခြင်း",
+          "ညှိနှိုင်းဆွေးနွေးမှုတွင် ပါဝင်သော အလုပ်သမားကိုယ်စားလှယ်ကို ဒဏ်ခတ်ခြင်း",
+          "လုပ်ခအခွင့်အရေး စွန့်လွှတ်မှသာ စုဖွဲ့ခွင့်ပြုခြင်း"
+        ],
+        explain: "အပိုဒ် 4.12 သည် အသင်းအဖွဲ့ဖွဲ့စည်းခွင့်နှင့် စုပေါင်းညှိနှိုင်းဆွေးနွေးခွင့်ကို ကာကွယ်ပြီး ထိုအခွင့်အရေးအသုံးပြုသောကြောင့် မတရားဆက်ဆံခြင်းကို တားမြစ်သည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.13 · လုပ်ငန်းခွင်ဘေးကင်းရေး",
+        q: "ဘေးကင်းရေးနှင့် လုပ်ငန်းခွင်ကျန်းမာရေးသတ်မှတ်ချက်များနှင့် ကိုက်ညီသောနည်းလမ်းမှာ မည်သည့်နည်းလမ်းနည်း။",
+        options: [
+          "ကိုယ်ရေးအကာအကွယ်ပစ္စည်းအားလုံးကို အလုပ်သမားများကိုယ်တိုင် ဝယ်စေခြင်း",
+          "အလုပ်သမားများ မစိုးရိမ်စေရန် အန္တရာယ်အချက်အလက်ကို ဖုံးကွယ်ခြင်း",
+          "အန္တရာယ်များကို ထိန်းချုပ်ခြင်း၊ သင်တန်းပေးခြင်းနှင့် သင့်လျော်သော ကိုယ်ရေးအကာအကွယ်ပစ္စည်းများ စီစဉ်ပေးခြင်း",
+          "ဘေးကင်းရေးအစီအမံမရှိသောအလုပ်ကို အမြဲဆက်လုပ်စေခြင်း"
+        ],
+        explain: "အပိုဒ် 4.13 အရ အန္တရာယ်များကို စီမံထိန်းချုပ်ပြီး ဘေးကင်းရေးအချက်အလက်နှင့် သင်တန်းပေးရသည့်အပြင် သင့်လျော်သော ကိုယ်ရေးအကာအကွယ်ပစ္စည်းများကိုလည်း စီစဉ်ပေးရပါမည်။"
+      },
+      {
+        topic: "အပိုဒ် 4.14 · အလုပ်သမားသက်သာချောင်ချိရေး",
+        q: "စံသတ်မှတ်ချက်နှင့်အညီ အလုပ်သမားသက်သာချောင်ချိရေး စီစဉ်ပေးမှု၏ ဥပမာမှာ မည်သည့်အချက်နည်း။",
+        options: [
+          "စီမံခန့်ခွဲသူများအတွက်သာ သောက်ရေထားရှိခြင်း",
+          "သန့်ရှင်းလုံလောက်သော သောက်ရေ၊ အိမ်သာနှင့် ဆေးဝါးပစ္စည်းများ စီစဉ်ပြီး လူမှုဖူလုံရေးအကျိုးခံစားခွင့်များ ပေးခြင်း",
+          "အမြတ်တိုးစေရန် လူမှုဖူလုံရေးအခွင့်အရေးများ ဖြတ်တောက်ခြင်း",
+          "ငှားရမ်းခမယူပါက မလုံခြုံသောနေရာထိုင်ခင်း စီစဉ်ခြင်း"
+        ],
+        explain: "အပိုဒ် 4.14 တွင် သန့်ရှင်းလုံလောက်သော အသုံးအဆောင်များ၊ စီစဉ်ပေးပါက လုံခြုံသောနေရာထိုင်ခင်းနှင့် လူမှုဖူလုံရေးဆိုင်ရာ အကျိုးခံစားခွင့်များ ပါဝင်ပါသည်။"
+      },
+      {
+        topic: "စီမံခန့်ခွဲမှုကိုယ်စားလှယ် · ထိုင်းအလုပ်သမားစံနှုန်းစနစ်",
+        q: "ကုမ္ပဏီ၏ ထိုင်းအလုပ်သမားစံနှုန်းစနစ်တွင် စီမံခန့်ခွဲမှုကိုယ်စားလှယ်မှာ မည်သူနည်း။",
+        options: [
+          "คุณทวีลาภ แจ่มใส (Khun Taweelap Jamsai)",
+          "คุณจันทรนา จันทร์ทิพย์ (Khun Jantana Jantip)",
+          "คุณอัญชลี แจ่มใส (Khun Anchalee Jamsai)",
+          "คุณอริศรา สุกแตง (Khun Arisara Suktaeng)"
+        ],
+        explain: "အဖြေမှန်မှာ ခ. คุณจันทรนา จันทร์ทิพย์ (Khun Jantana Jantip) ဖြစ်ပါသည်။"
+      },
+      {
+        topic: "စီမံခန့်ခွဲမှုကိုယ်စားလှယ် (LMR) · TLS 8001-2563",
+        q: "ထိုင်းအလုပ်သမားစံနှုန်းစနစ် (TLS 8001-2563) ၏ စီမံခန့်ခွဲမှုကိုယ်စားလှယ် (LMR) မှာ မည်သူနည်း။",
+        options: [
+          "คุณทวีลาภ แจ่มใส (Khun Taweelap Jamsai)",
+          "คุณจันทรนา จันทร์ทิพย์ (Khun Jantana Jantip)",
+          "คุณอัญชลี แจ่มใส (Khun Anchalee Jamsai)",
+          "คุณอริศรา สุกแตง (Khun Arisara Suktaeng)"
+        ],
+        explain: "အဖြေမှန်မှာ ဃ. คุณอริศรา สุกแตง (Khun Arisara Suktaeng) ဖြစ်ပါသည်။"
+      }
+    ];
+
+    const TOTAL_Q = questions.length;
+    const STORAGE_KEY = "tls_8001_2563_quiz_records_v3";
+    const ADMIN_PW_KEY = "tls_8001_admin_pw";
+    const DEFAULT_ADMIN_PW = "admin8001";
+
+    const ui = {
+      th: {
+        header: "เรียนรู้ · ทบทวน · ทดสอบความเข้าใจ",
+        eyebrow: "แบบทดสอบความรู้",
+        title: "ระบบมาตรฐาน<br>แรงงานไทย 8001-2563",
+        lead: "ทบทวนข้อกำหนด 4.3–4.14 ของมาตรฐานแรงงานไทย และผู้แทนฝ่ายบริหาร (LMR) ผ่านคำถาม 12 ข้อ",
+        infoQuestions: "12 คำถาม",
+        infoOptions: "ข้อละ 4 ตัวเลือก",
+        infoReview: "สรุปคะแนนรายบุคคล",
+        formHeading: "ข้อมูลผู้เข้าอบรม (กรุณากรอกให้ครบก่อนเริ่มทำแบบทดสอบ)",
+        labelEmpId: "รหัสพนักงาน",
+        phEmpId: "ระบุรหัสพนักงาน",
+        labelName: "ชื่อ-สกุล",
+        phName: "ระบุชื่อ-นามสกุล",
+        labelDept: "แผนก/ฝ่าย",
+        optDeptDefault: "-- เลือกแผนก/ฝ่าย --",
+        labelCompany: "สังกัดบริษัท",
+        optCompanyDefault: "-- เลือกสังกัดบริษัท --",
+        labelDate: "วันที่อบรม",
+        formError: "กรุณากรอกข้อมูลผู้เข้าอบรมให้ครบทุกช่องก่อนเริ่มทำแบบทดสอบ",
+        start: "เริ่มทำแบบทดสอบ",
+        note: "เลือกคำตอบให้ครบทั้ง 12 ข้อ แล้วดูคะแนน คำอธิบาย และดาวน์โหลดไฟล์สรุปผลได้ทันที",
+        back: "ข้อก่อนหน้า",
+        next: "ข้อถัดไป",
+        finish: "ดูคะแนนและเฉลย",
+        scoreTotal: "จาก 12 คะแนน",
+        done: "ทำแบบทดสอบเสร็จแล้ว",
+        summaryHeading: "สรุปผลการทดสอบรายบุคคล",
+        privacyNote: "แสดงเฉพาะข้อมูลของคุณ",
+        btnDlSingle: "ดาวน์โหลดสรุปคะแนน (CSV)",
+        btnPrint: "พิมพ์ / บันทึก PDF",
+        review: "เฉลยและคำอธิบาย",
+        restart: "ทำแบบทดสอบอีกครั้ง (คนเดิม)",
+        newPerson: "ผู้เข้าอบรมคนถัดไป",
+        sourcePrefix: "เนื้อหาอ้างอิงตามข้อกำหนด 4.3–4.14 ของ",
+        sourceLink: "มาตรฐานแรงงานไทย มรท. 8001-2563",
+        sourceSuffix: "และข้อมูลผู้แทนฝ่ายบริหาร (LMR) ขององค์กร",
+        footer: "แบบทดสอบระบบมาตรฐานแรงงานไทย 8001-2563",
+        adminTrigger: "สำหรับเจ้าหน้าที่ (Admin)",
+        count: n => `ข้อ ${n} / ${TOTAL_Q}`,
+        question: n => `ข้อ ${n}. `,
+        result: (n, pct) => `คุณตอบถูก ${n} จาก ${TOTAL_Q} ข้อ (${pct}%)`,
+        titles: ["ยอดเยี่ยม! คุณเข้าใจเนื้อหาเป็นอย่างดี", "ทำได้ดี! มาทบทวนเฉลยกัน", "มาทบทวนและลองอีกครั้ง"],
+        correct: "ตอบถูก",
+        wrong: "ตอบผิด",
+        chosen: "คำตอบของคุณ: ",
+        solution: "คำตอบที่ถูก: ",
+        progress: "ความคืบหน้าแบบทดสอบ",
+        choices: "ตัวเลือกคำตอบ",
+        letters: ["ก", "ข", "ค", "ง"],
+        sumEmpId: "รหัสพนักงาน",
+        sumName: "ชื่อ-สกุล",
+        sumDept: "แผนก/ฝ่าย",
+        sumCompany: "สังกัดบริษัท",
+        sumDate: "วันที่อบรม",
+        sumScore: "คะแนนที่ได้",
+        sumSubmitted: "เวลาที่ส่ง",
+        syncSaving: "กำลังบันทึกข้อมูลลง Google Sheets...",
+        syncSaved: "บันทึกข้อมูลลง Google Sheets เรียบร้อยแล้ว",
+        syncNotConfigured: "บันทึกในเครื่องแล้ว (ยังไม่ได้ใส่ URL Google Sheets)",
+        syncError: "บันทึกในเครื่องแล้ว แต่ไม่สามารถส่งไป Google Sheets ได้"
+      },
+      my: {
+        header: "လေ့လာ · ပြန်လည်သုံးသပ် · အသိပညာစစ်ဆေး",
+        eyebrow: "အသိပညာစစ်ဆေးမေးခွန်း",
+        title: "ထိုင်းအလုပ်သမားစံနှုန်းစနစ်<br>8001-2563",
+        lead: "ထိုင်းအလုပ်သမားစံနှုန်း အပိုဒ် 4.3–4.14 နှင့် စီမံခန့်ခွဲမှုကိုယ်စားလှယ် (LMR) ဆိုင်ရာ မေးခွန်း ၁၂ ခုဖြင့် ပြန်လည်သုံးသပ်ပါ။",
+        infoQuestions: "မေးခွန်း ၁၂ ခု",
+        infoOptions: "တစ်ခုလျှင် ရွေးချယ်စရာ ၄ ခု",
+        infoReview: "တစ်ဦးချင်း အမှတ်စာရင်း",
+        formHeading: "သင်တန်းသားအချက်အလက် (မစတင်မီ အပြည့်အစုံ ဖြည့်စွက်ပါ)",
+        labelEmpId: "ဝန်ထမ်းအမှတ် (รหัสพนักงาน)",
+        phEmpId: "ဝန်ထမ်းအမှတ် ရေးပါ",
+        labelName: "အမည် (ชื่อ-สกุล)",
+        phName: "အမည်အပြည့်အစုံ ရေးပါ",
+        labelDept: "ဌာန (แผนก/ฝ่าย)",
+        optDeptDefault: "-- ဌာန ရွေးချယ်ပါ (၃၉ ဌာန) --",
+        labelCompany: "ကုမ္ပဏီ (สังกัดบริษัท)",
+        optCompanyDefault: "-- ကုမ္ပဏီ ရွေးချယ်ပါ --",
+        labelDate: "သင်တန်းရက်စွဲ (วันที่อบรม)",
+        formError: "မေးခွန်းများ မစတင်မီ အချက်အလက်အားလုံးကို ပြည့်စုံစွာ ဖြည့်စွက်ပါ။",
+        start: "မေးခွန်းများ စတင်ဖြေဆိုရန်",
+        note: "မေးခွန်း ၁၂ ခုလုံးကို ဖြေပြီး အမှတ်၊ ရှင်းလင်းချက်နှင့် အမှတ်စာရင်းဖိုင်ကို ချက်ချင်းရယူနိုင်ပါသည်။",
+        back: "ယခင်မေးခွန်း",
+        next: "နောက်မေးခွန်း",
+        finish: "အမှတ်နှင့် အဖြေများ ကြည့်ရန်",
+        scoreTotal: "စုစုပေါင်း ၁၂ မှတ်",
+        done: "မေးခွန်းများ ဖြေဆိုပြီးပါပြီ",
+        summaryHeading: "တစ်ဦးချင်း ရမှတ်အကျဉ်းချုပ်",
+        privacyNote: "သင့်အချက်အလက်ကိုသာ ပြသထားသည်",
+        btnDlSingle: "အမှတ်စာရင်း ဒေါင်းလုဒ်လုပ်ရန် (CSV)",
+        btnPrint: "ပရင့်ထုတ်ရန် / PDF သိမ်းရန်",
+        review: "အဖြေများနှင့် ရှင်းလင်းချက်",
+        restart: "ထပ်မံဖြေဆိုရန်",
+        newPerson: "နောက်ထပ် ဖြေဆိုသူအသစ်",
+        sourcePrefix: "ထိုင်းအလုပ်သမားစံနှုန်း အပိုဒ် 4.3–4.14 ကို အခြေခံထားသည်:",
+        sourceLink: "ထိုင်းအလုပ်သမားစံနှုန်း TLS 8001-2563",
+        sourceSuffix: "နှင့် အဖွဲ့အစည်း၏ စီမံခန့်ခွဲမှုကိုယ်စားလှယ် (LMR) အချက်အလက်များ",
+        footer: "ထိုင်းအလုပ်သမားစံနှုန်းစနစ် 8001-2563 မေးခွန်းများ",
+        adminTrigger: "ဝန်ထမ်းများအတွက် (Admin)",
+        count: n => `မေးခွန်း ${n} / ${TOTAL_Q}`,
+        question: n => `မေးခွန်း ${n}. `,
+        result: (n, pct) => `မေးခွန်း ${TOTAL_Q} ခုအနက် ${n} ခု မှန်ကန်ပါသည် (${pct}%)`,
+        titles: ["အလွန်ကောင်းပါသည်! အကြောင်းအရာကို ကောင်းစွာနားလည်ထားပါသည်", "ကောင်းပါသည်! အဖြေများကို ပြန်လည်သုံးသပ်ကြပါစို့", "ပြန်လည်သုံးသပ်ပြီး ထပ်မံကြိုးစားပါ"],
+        correct: "မှန်သည်",
+        wrong: "မှားသည်",
+        chosen: "သင့်အဖြေ: ",
+        solution: "အဖြေမှန်: ",
+        progress: "မေးခွန်းဖြေဆိုမှု တိုးတက်မှု",
+        choices: "အဖြေရွေးချယ်စရာများ",
+        letters: ["က", "ခ", "ဂ", "ဃ"],
+        sumEmpId: "ဝန်ထမ်းအမှတ်",
+        sumName: "အမည်",
+        sumDept: "ဌာန",
+        sumCompany: "ကုမ္ပဏီ",
+        sumDate: "သင်တန်းရက်စွဲ",
+        sumScore: "ရရှိသောအမှတ်",
+        sumSubmitted: "ပေးပို့သည့်အချိန်",
+        syncSaving: "Google Sheets သို့ သိမ်းဆည်းနေပါသည်...",
+        syncSaved: "Google Sheets သို့ သိမ်းဆည်းပြီးပါပြီ",
+        syncNotConfigured: "စက်ထဲတွင် သိမ်းဆည်းပြီးပါပြီ (Google Sheets URL မထည့်ရသေးပါ)",
+        syncError: "စက်ထဲတွင် သိမ်းဆည်းပြီးသော်လည်း Google Sheets သို့ မပို့နိုင်ပါ"
+      }
+    };
+
+    let language = "th";
+    let current = 0;
+    let answers = Array(TOTAL_Q).fill(null);
+    let score = 0;
+    let currentTrainee = { empId: "", name: "", dept: "", company: "", date: "" };
+    let latestRecord = null;
+    let isAdminUnlocked = false;
+    let confirmClearPending = false;
+    let pendingDeleteId = null;
+    let cachedSheetRecords = [];
+
+    const $ = id => document.getElementById(id);
+
+    function isGoogleSheetConfigured() {
+      return GOOGLE_SHEET_WEB_APP_URL &&
+             GOOGLE_SHEET_WEB_APP_URL.startsWith("https://script.google.com/");
+    }
+
+    function getDeptDisplayName(deptTh) {
+      const found = departments.find(d => d.th === deptTh);
+      if (!found) return deptTh || "-";
+      return language === "th" ? found.th : found.my;
+    }
+
+    function getCompanyDisplayName(compTh) {
+      const found = companies.find(c => c.th === compTh);
+      if (!found) return compTh || "-";
+      return language === "th" ? found.th : found.my;
+    }
+
+    function renderFormSelects() {
+      const t = ui[language];
+      const deptSelect = $("input-dept");
+      const prevDept = deptSelect.value;
+      deptSelect.replaceChildren();
+
+      const defaultDeptOpt = document.createElement("option");
+      defaultDeptOpt.value = "";
+      defaultDeptOpt.textContent = t.optDeptDefault;
+      deptSelect.appendChild(defaultDeptOpt);
+
+      departments.forEach((d, idx) => {
+        const opt = document.createElement("option");
+        opt.value = d.th;
+        opt.textContent = `${idx + 1}. ${language === "th" ? d.th : d.my}`;
+        deptSelect.appendChild(opt);
+      });
+      if (prevDept) deptSelect.value = prevDept;
+
+      const compSelect = $("input-company");
+      const prevComp = compSelect.value;
+      compSelect.replaceChildren();
+
+      const defaultCompOpt = document.createElement("option");
+      defaultCompOpt.value = "";
+      defaultCompOpt.textContent = t.optCompanyDefault;
+      compSelect.appendChild(defaultCompOpt);
+
+      companies.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.th;
+        opt.textContent = language === "th" ? c.th : c.my;
+        compSelect.appendChild(opt);
+      });
+      if (prevComp) compSelect.value = prevComp;
+    }
+
+    function initDefaultDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      $("input-date").value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "-";
+      const clean = String(isoDate).split("T")[0];
+      const parts = clean.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function show(screen) {
+      ["intro-screen", "quiz-screen", "result-screen"].forEach(id => $(id).hidden = id !== screen);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setText(id, text) {
+      $(id).textContent = text;
+    }
+
+    function getAdminPassword() {
+      try {
+        return localStorage.getItem(ADMIN_PW_KEY) || DEFAULT_ADMIN_PW;
+      } catch (e) {
+        return DEFAULT_ADMIN_PW;
+      }
+    }
+
+    function setAdminPassword(newPw) {
+      try {
+        localStorage.setItem(ADMIN_PW_KEY, newPw);
+      } catch (e) {}
+    }
+
+    function getLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRecord(record) {
+      const records = getLocalRecords();
+      records.push(record);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {}
+    }
+
+    function updateSyncBadge(state, text) {
+      const badge = $("sync-status-badge");
+      badge.hidden = false;
+      badge.className = `sync-status ${state}`;
+      badge.textContent = text;
+    }
+
+    // ส่งข้อมูลไปบันทึกใน Google Sheets
+    async function syncRecordToGoogleSheets(record) {
+      const t = ui[language];
+      saveLocalRecord(record);
+
+      if (!isGoogleSheetConfigured()) {
+        updateSyncBadge("error", t.syncNotConfigured);
+        return;
+      }
+
+      updateSyncBadge("saving", t.syncSaving);
+
+      try {
+        const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "add", record })
+        });
+        const result = await response.json();
+        if (result && result.status === "success") {
+          updateSyncBadge("saved", t.syncSaved);
+        } else {
+          updateSyncBadge("error", t.syncError);
+        }
+      } catch (err) {
+        console.error("Google Sheets Sync Error:", err);
+        updateSyncBadge("error", t.syncError);
+      }
+    }
+
+    // ดึงข้อมูลจาก Google Sheets มาแสดงในหน้า Admin
+    async function fetchRecordsFromGoogleSheets() {
+      if (!isGoogleSheetConfigured()) {
+        cachedSheetRecords = getLocalRecords();
+        return cachedSheetRecords;
+      }
+
+      try {
+        const response = await fetch(`${GOOGLE_SHEET_WEB_APP_URL}?t=${Date.now()}`);
+        const result = await response.json();
+        if (result && result.status === "success" && Array.isArray(result.records)) {
+          cachedSheetRecords = result.records;
+          return cachedSheetRecords;
+        }
+      } catch (err) {
+        console.error("Google Sheets Fetch Error:", err);
+      }
+      // หากดึงจากเน็ตไม่ได้ ให้แสดงข้อมูลสำรองในเครื่อง
+      cachedSheetRecords = getLocalRecords();
+      return cachedSheetRecords;
+    }
+
+    async function deleteRecordById(id) {
+      // ลบใน LocalStorage
+      const filtered = getLocalRecords().filter(r => String(r.id) !== String(id));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered)); } catch (e) {}
+      cachedSheetRecords = cachedSheetRecords.filter(r => String(r.id) !== String(id));
+
+      if (isGoogleSheetConfigured()) {
+        try {
+          await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "delete", id })
+          });
+        } catch (err) {
+          console.error("Delete error:", err);
+        }
+      }
+    }
+
+    async function clearAllRecords() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      cachedSheetRecords = [];
+
+      if (isGoogleSheetConfigured()) {
+        try {
+          await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "clear" })
+          });
+        } catch (err) {
+          console.error("Clear error:", err);
+        }
+      }
+    }
+
+    function validateTraineeForm() {
+      const empIdEl = $("input-emp-id");
+      const nameEl = $("input-name");
+      const deptEl = $("input-dept");
+      const companyEl = $("input-company");
+      const dateEl = $("input-date");
+
+      const fields = [empIdEl, nameEl, deptEl, companyEl, dateEl];
+      let valid = true;
+
+      fields.forEach(el => {
+        if (!el.value.trim()) {
+          el.classList.add("invalid");
+          valid = false;
+        } else {
+          el.classList.remove("invalid");
+        }
+      });
+
+      $("form-error").hidden = valid;
+      if (!valid) {
+        const firstInvalid = fields.find(el => !el.value.trim());
+        if (firstInvalid) firstInvalid.focus();
+      } else {
+        currentTrainee = {
+          empId: empIdEl.value.trim(),
+          name: nameEl.value.trim(),
+          dept: deptEl.value,
+          company: companyEl.value,
+          date: dateEl.value
+        };
+      }
+      return valid;
+    }
+
+    ["input-emp-id", "input-name", "input-dept", "input-company", "input-date"].forEach(id => {
+      $(id).addEventListener("input", () => {
+        $(id).classList.remove("invalid");
+        if (
+          $("input-emp-id").value.trim() &&
+          $("input-name").value.trim() &&
+          $("input-dept").value &&
+          $("input-company").value &&
+          $("input-date").value
+        ) {
+          $("form-error").hidden = true;
+        }
+      });
+    });
+
+    function renderTraineeBanner() {
+      const t = ui[language];
+      const banner = $("quiz-trainee-banner");
+      banner.replaceChildren();
+
+      const items = [
+        [t.sumEmpId, currentTrainee.empId],
+        [t.sumName, currentTrainee.name],
+        [t.sumDept, getDeptDisplayName(currentTrainee.dept)],
+        [t.sumCompany, getCompanyDisplayName(currentTrainee.company)],
+        [t.sumDate, formatDisplayDate(currentTrainee.date)]
+      ];
+
+      items.forEach(([label, val]) => {
+        const span = document.createElement("span");
+        span.textContent = `${label}: `;
+        const strong = document.createElement("strong");
+        strong.textContent = val;
+        span.appendChild(strong);
+        banner.appendChild(span);
+      });
+    }
+
+    function renderStatic() {
+      const t = ui[language];
+      document.documentElement.lang = language;
+      document.body.lang = language;
+      document.title = language === "th" ? "แบบทดสอบระบบมาตรฐานแรงงานไทย 8001-2563" : "ထိုင်းအလုပ်သမားစံနှုန်းစနစ် 8001-2563 မေးခွန်းများ";
+      $("lang-th").setAttribute("aria-pressed", String(language === "th"));
+      $("lang-my").setAttribute("aria-pressed", String(language === "my"));
+
+      setText("header-label", t.header);
+      setText("intro-eyebrow", t.eyebrow);
+      $("intro-title").innerHTML = t.title;
+      setText("intro-lead", t.lead);
+      setText("info-questions", t.infoQuestions);
+      setText("info-options", t.infoOptions);
+      setText("info-review", t.infoReview);
+
+      setText("form-heading", t.formHeading);
+      setText("label-emp-id", t.labelEmpId);
+      $("input-emp-id").placeholder = t.phEmpId;
+      setText("label-name", t.labelName);
+      $("input-name").placeholder = t.phName;
+      setText("label-dept", t.labelDept);
+      setText("label-company", t.labelCompany);
+      setText("label-date", t.labelDate);
+      setText("form-error-text", t.formError);
+
+      renderFormSelects();
+
+      setText("start-label", t.start);
+      setText("intro-note", t.note);
+      setText("quiz-label", t.eyebrow);
+      setText("back-label", t.back);
+      setText("score-total", t.scoreTotal);
+      setText("result-eyebrow", t.done);
+      setText("summary-heading", t.summaryHeading);
+      setText("privacy-note", t.privacyNote);
+      setText("btn-dl-single", t.btnDlSingle);
+      setText("btn-print", t.btnPrint);
+      setText("review-heading", t.review);
+      setText("restart-label", t.restart);
+      setText("new-person-label", t.newPerson);
+
+      setText("source-prefix", t.sourcePrefix);
+      setText("source-link", t.sourceLink);
+      setText("source-suffix", t.sourceSuffix);
+      setText("page-footer", t.footer);
+      setText("admin-trigger-label", t.adminTrigger);
+
+      $("progress-track").setAttribute("aria-label", t.progress);
+      $("choices").setAttribute("aria-label", t.choices);
+    }
+
+    function renderQuestion() {
+      renderTraineeBanner();
+      const item = language === "th" ? questions[current] : myQuestions[current];
+      const t = ui[language];
+      setText("question-count", t.count(current + 1));
+      $("progress-bar").style.width = `${((current + 1) / TOTAL_Q) * 100}%`;
+      $("progress-track").setAttribute("aria-valuenow", current + 1);
+      setText("question-topic", item.topic);
+      setText("question-title", item.q);
+      $("choices").replaceChildren();
+
+      item.options.forEach((text, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice" + (answers[current] === index ? " selected" : "");
+        button.setAttribute("aria-pressed", String(answers[current] === index));
+
+        const letter = document.createElement("span");
+        letter.className = "choice-letter";
+        letter.textContent = t.letters[index];
+
+        const label = document.createElement("span");
+        label.textContent = text;
+
+        button.append(letter, label);
+        button.addEventListener("click", () => {
+          answers[current] = index;
+          renderQuestion();
+          $("choices").children[index].focus();
+        });
+        $("choices").appendChild(button);
+      });
+
+      $("back-button").style.visibility = current === 0 ? "hidden" : "visible";
+      $("next-button").disabled = answers[current] === null;
+      setText("next-label", current === TOTAL_Q - 1 ? t.finish : t.next);
+    }
+
+    function renderSummaryGrid(record) {
+      const t = ui[language];
+      const grid = $("summary-grid");
+      grid.replaceChildren();
+
+      const fields = [
+        [t.sumEmpId, record.empId || "-"],
+        [t.sumName, record.name],
+        [t.sumDept, getDeptDisplayName(record.dept)],
+        [t.sumCompany, getCompanyDisplayName(record.company)],
+        [t.sumDate, formatDisplayDate(record.trainingDate)],
+        [t.sumScore, `${record.score} / ${record.total} (${record.percent}%)`],
+        [t.sumSubmitted, record.submittedAt]
+      ];
+
+      fields.forEach(([label, value]) => {
+        const div = document.createElement("div");
+        div.className = "summary-item";
+        const span = document.createElement("span");
+        span.textContent = label;
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+        div.append(span, strong);
+        grid.appendChild(div);
+      });
+    }
+
+    function renderResults() {
+      const t = ui[language];
+      const items = language === "th" ? questions : myQuestions;
+      const pct = Math.round((score / TOTAL_Q) * 100);
+
+      setText("score-value", score);
+      setText("result-title", t.titles[score >= 10 ? 0 : score >= 6 ? 1 : 2]);
+      setText("result-subtitle", t.result(score, pct));
+
+      if (latestRecord) {
+        renderSummaryGrid(latestRecord);
+      }
+
+      $("review-list").replaceChildren();
+      items.forEach((q, i) => {
+        const correct = answers[i] === questions[i].answer;
+        const article = document.createElement("article");
+        article.className = "review-item";
+
+        const head = document.createElement("div");
+        head.className = "review-head";
+
+        const title = document.createElement("h3");
+        title.textContent = t.question(i + 1) + q.q;
+
+        const status = document.createElement("span");
+        status.className = "status " + (correct ? "correct" : "wrong");
+        status.textContent = correct ? t.correct : t.wrong;
+
+        head.append(title, status);
+        article.append(head);
+
+        const chosen = document.createElement("p");
+        chosen.textContent = t.chosen + t.letters[answers[i]] + ". " + q.options[answers[i]];
+
+        const solution = document.createElement("p");
+        const bold = document.createElement("strong");
+        bold.textContent = t.solution;
+        solution.append(bold, document.createTextNode(t.letters[questions[i].answer] + ". " + q.options[questions[i].answer]));
+
+        const explanation = document.createElement("p");
+        explanation.className = "explain";
+        explanation.textContent = q.explain;
+
+        article.append(chosen, solution, explanation);
+        $("review-list").appendChild(article);
+      });
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function downloadCSVFile(records, filename) {
+      const headers = [
+        "ลำดับ",
+        "รหัสพนักงาน",
+        "ชื่อ-สกุล",
+        "แผนก/ฝ่าย",
+        "สังกัดบริษัท",
+        "วันที่อบรม",
+        "คะแนนที่ได้",
+        "คะแนนเต็ม",
+        "คิดเป็นร้อยละ (%)",
+        "วันเวลาที่ส่งแบบทดสอบ",
+        ...questions.map((_, idx) => `ข้อ ${idx + 1}`)
+      ];
+
+      const rows = records.map((rec, idx) => {
+        const qCols = questions.map((q, qIdx) => {
+          if (!rec.answers || rec.answers[qIdx] === null || rec.answers[qIdx] === undefined) return "-";
+          const isOk = rec.answers[qIdx] === q.answer;
+          const letter = ["ก", "ข", "ค", "ง"][rec.answers[qIdx]] || "";
+          return `${letter} (${isOk ? "ถูก" : "ผิด"})`;
+        });
+
+        return [
+          idx + 1,
+          rec.empId || "-",
+          rec.name,
+          rec.dept,
+          rec.company,
+          formatDisplayDate(rec.trainingDate),
+          rec.score,
+          rec.total,
+          `${rec.percent}%`,
+          rec.submittedAt,
+          ...qCols
+        ].map(csvEscape).join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.map(csvEscape).join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function getFilteredRecords() {
+      const filterCompany = $("filter-company").value;
+      const keyword = $("filter-search").value.trim().toLowerCase();
+
+      return cachedSheetRecords.filter(r => {
+        const matchCompany = filterCompany === "ALL" || r.company === filterCompany;
+        const deptObj = departments.find(d => d.th === r.dept);
+        const deptMy = deptObj ? deptObj.my.toLowerCase() : "";
+        const matchKeyword = !keyword ||
+          (r.empId && String(r.empId).toLowerCase().includes(keyword)) ||
+          (r.name && String(r.name).toLowerCase().includes(keyword)) ||
+          (r.dept && String(r.dept).toLowerCase().includes(keyword)) ||
+          (deptMy && deptMy.includes(keyword));
+        return matchCompany && matchKeyword;
+      });
+    }
+
+    function renderAdminDashboard() {
+      if (!isAdminUnlocked) return;
+      const filtered = getFilteredRecords();
+
+      const statsEl = $("admin-stats");
+      statsEl.replaceChildren();
+      const totalCount = filtered.length;
+      const avgScore = totalCount ? (filtered.reduce((s, r) => s + Number(r.score), 0) / totalCount).toFixed(1) : "0.0";
+      const maxScore = totalCount ? Math.max(...filtered.map(r => Number(r.score))) : 0;
+      const avgPct = totalCount ? Math.round(filtered.reduce((s, r) => s + Number(r.percent), 0) / totalCount) : 0;
+
+      const statItems = [
+        ["จำนวนผู้เข้าสอบ", `${totalCount} คน`],
+        ["คะแนนเฉลี่ย", `${avgScore} / ${TOTAL_Q}`],
+        ["คะแนนสูงสุด", `${maxScore} / ${TOTAL_Q}`],
+        ["เปอร์เซ็นต์เฉลี่ย", `${avgPct}%`]
+      ];
+      statItems.forEach(([label, val]) => {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+        const sp = document.createElement("span");
+        sp.textContent = label;
+        const st = document.createElement("strong");
+        st.textContent = val;
+        card.append(sp, st);
+        statsEl.appendChild(card);
+      });
+
+      const container = $("records-container");
+      container.replaceChildren();
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = isGoogleSheetConfigured()
+          ? "ไม่พบข้อมูลผู้เข้าอบรมใน Google Sheets ตามเงื่อนไขที่เลือก"
+          : "ยังไม่ได้เชื่อมต่อ URL Google Sheets หรือยังไม่มีข้อมูลผู้เข้าอบรม";
+        container.appendChild(empty);
+        return;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      const table = document.createElement("table");
+
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      ["#", "รหัสพนักงาน", "ชื่อ-สกุล", "แผนก/ฝ่าย", "สังกัดบริษัท", "วันที่อบรม", "คะแนน", "เวลาที่ส่ง", "จัดการ"].forEach(text => {
+        const th = document.createElement("th");
+        th.textContent = text;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      filtered.forEach((rec, i) => {
+        const tr = document.createElement("tr");
+
+        const tdIdx = document.createElement("td");
+        tdIdx.textContent = i + 1;
+
+        const tdEmpId = document.createElement("td");
+        tdEmpId.textContent = rec.empId || "-";
+
+        const tdName = document.createElement("td");
+        const strongName = document.createElement("strong");
+        strongName.textContent = rec.name;
+        tdName.appendChild(strongName);
+
+        const tdDept = document.createElement("td");
+        tdDept.textContent = rec.dept;
+
+        const tdComp = document.createElement("td");
+        tdComp.textContent = rec.company;
+
+        const tdDate = document.createElement("td");
+        tdDate.textContent = formatDisplayDate(rec.trainingDate);
+
+        const tdScore = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = "score-pill " + (rec.score >= 10 ? "high" : rec.score >= 6 ? "mid" : "low");
+        pill.textContent = `${rec.score}/${rec.total} (${rec.percent}%)`;
+        tdScore.appendChild(pill);
+
+        const tdTime = document.createElement("td");
+        tdTime.textContent = rec.submittedAt;
+
+        const tdAction = document.createElement("td");
+        const actionWrap = document.createElement("div");
+        actionWrap.className = "row-actions";
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "mini-btn";
+        dlBtn.textContent = "CSV";
+        dlBtn.title = "ดาวน์โหลดไฟล์สรุปคะแนนรายบุคคล";
+        dlBtn.addEventListener("click", () => {
+          const safeId = (rec.empId || "").replace(/[^\wก-๙\-]+/g, "_");
+          const safeName = rec.name.replace(/[^\wก-๙\-]+/g, "_");
+          downloadCSVFile([rec], `สรุปคะแนน_${safeId}_${safeName}_${rec.trainingDate}.csv`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn del";
+        if (pendingDeleteId === rec.id) {
+          delBtn.textContent = "ยืนยันลบ?";
+          delBtn.style.background = "var(--red)";
+          delBtn.style.color = "#fff";
+          delBtn.style.borderColor = "var(--red)";
+        } else {
+          delBtn.textContent = "ลบ";
+        }
+        delBtn.addEventListener("click", async () => {
+          if (pendingDeleteId !== rec.id) {
+            pendingDeleteId = rec.id;
+            renderAdminDashboard();
+            return;
+          }
+          pendingDeleteId = null;
+          delBtn.disabled = true;
+          delBtn.textContent = "กำลังลบ...";
+          await deleteRecordById(rec.id);
+          renderAdminDashboard();
+        });
+
+        actionWrap.append(dlBtn, delBtn);
+        tdAction.appendChild(actionWrap);
+
+        tr.append(tdIdx, tdEmpId, tdName, tdDept, tdComp, tdDate, tdScore, tdTime, tdAction);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      container.appendChild(wrap);
+    }
+
+    async function loadAndRenderAdminData() {
+      const container = $("records-container");
+      container.replaceChildren();
+      const loadingDiv = document.createElement("div");
+      loadingDiv.className = "empty-state";
+      loadingDiv.textContent = "กำลังโหลดข้อมูลจาก Google Sheets...";
+      container.appendChild(loadingDiv);
+
+      await fetchRecordsFromGoogleSheets();
+      renderAdminDashboard();
+    }
+
+    function openAdminLogin() {
+      $("admin-password-input").value = "";
+      $("login-error").hidden = true;
+      $("admin-login-modal").hidden = false;
+      setTimeout(() => $("admin-password-input").focus(), 50);
+    }
+
+    function closeAdminLogin() {
+      $("admin-login-modal").hidden = true;
+    }
+
+    async function openAdminPanel() {
+      isAdminUnlocked = true;
+      confirmClearPending = false;
+      pendingDeleteId = null;
+      setText("btn-clear-all", "ล้างข้อมูลทั้งหมด");
+      $("pw-change-panel").hidden = true;
+      $("pw-change-msg").textContent = "";
+      $("old-admin-pw").value = "";
+      $("new-admin-pw").value = "";
+      $("confirm-admin-pw").value = "";
+      $("records-modal").hidden = false;
+      await loadAndRenderAdminData();
+    }
+
+    function closeAndLockAdmin() {
+      isAdminUnlocked = false;
+      confirmClearPending = false;
+      pendingDeleteId = null;
+      $("records-modal").hidden = true;
+    }
+
+    function switchLanguage(next) {
+      if (language === next) return;
+      language = next;
+      renderStatic();
+      if (!$("quiz-screen").hidden) renderQuestion();
+      if (!$("result-screen").hidden) renderResults();
+    }
+
+    // Event Listeners
+    $("lang-th").addEventListener("click", () => switchLanguage("th"));
+    $("lang-my").addEventListener("click", () => switchLanguage("my"));
+
+    $("start-button").addEventListener("click", () => {
+      if (!validateTraineeForm()) return;
+      current = 0;
+      answers = Array(TOTAL_Q).fill(null);
+      renderQuestion();
+      show("quiz-screen");
+    });
+
+    $("back-button").addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    });
+
+    $("next-button").addEventListener("click", async () => {
+      if (answers[current] === null) return;
+      if (current < TOTAL_Q - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        score = questions.reduce((sum, q, i) => sum + (answers[i] === q.answer ? 1 : 0), 0);
+        const pct = Math.round((score / TOTAL_Q) * 100);
+        const now = new Date();
+        const submittedAt = now.toLocaleString("th-TH", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        latestRecord = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          empId: currentTrainee.empId,
+          name: currentTrainee.name,
+          dept: currentTrainee.dept,
+          company: currentTrainee.company,
+          trainingDate: currentTrainee.date,
+          score,
+          total: TOTAL_Q,
+          percent: pct,
+          submittedAt,
+          answers: [...answers]
+        };
+
+        renderResults();
+        show("result-screen");
+        // ส่งข้อมูลไปบันทึกที่ Google Sheets ทันที
+        await syncRecordToGoogleSheets(latestRecord);
+      }
+    });
+
+    $("restart-button").addEventListener("click", () => {
+      current = 0;
+      answers = Array(TOTAL_Q).fill(null);
+      $("sync-status-badge").hidden = true;
+      renderQuestion();
+      show("quiz-screen");
+    });
+
+    $("new-person-button").addEventListener("click", () => {
+      $("input-emp-id").value = "";
+      $("input-name").value = "";
+      $("input-dept").value = "";
+      $("input-company").value = "";
+      initDefaultDate();
+      $("form-error").hidden = true;
+      $("sync-status-badge").hidden = true;
+      current = 0;
+      answers = Array(TOTAL_Q).fill(null);
+      latestRecord = null;
+      show("intro-screen");
+      $("input-emp-id").focus();
+    });
+
+    $("download-single-csv").addEventListener("click", () => {
+      if (!latestRecord) return;
+      const safeId = (latestRecord.empId || "").replace(/[^\wก-๙\-]+/g, "_");
+      const safeName = latestRecord.name.replace(/[^\wก-๙\-]+/g, "_");
+      downloadCSVFile([latestRecord], `สรุปคะแนน_${safeId}_${safeName}_${latestRecord.trainingDate}.csv`);
+    });
+
+    $("print-result-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Admin Auth & Modal Controls
+    $("open-admin-login-btn").addEventListener("click", () => {
+      if (isAdminUnlocked) {
+        openAdminPanel();
+      } else {
+        openAdminLogin();
+      }
+    });
+
+    $("close-login-btn").addEventListener("click", closeAdminLogin);
+    $("cancel-login-btn").addEventListener("click", closeAdminLogin);
+    $("admin-login-modal").addEventListener("click", e => {
+      if (e.target === $("admin-login-modal")) closeAdminLogin();
+    });
+
+    $("admin-login-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const entered = $("admin-password-input").value;
+      if (entered === getAdminPassword()) {
+        closeAdminLogin();
+        openAdminPanel();
+      } else {
+        $("login-error").hidden = false;
+        $("admin-password-input").select();
+      }
+    });
+
+    $("close-modal-btn").addEventListener("click", closeAndLockAdmin);
+    $("close-modal-btn-2").addEventListener("click", closeAndLockAdmin);
+    $("records-modal").addEventListener("click", e => {
+      if (e.target === $("records-modal")) closeAndLockAdmin();
+    });
+
+    $("refresh-sheet-btn").addEventListener("click", async () => {
+      if (!isAdminUnlocked) return;
+      const btn = $("refresh-sheet-btn");
+      btn.disabled = true;
+      await loadAndRenderAdminData();
+      btn.disabled = false;
+    });
+
+    $("filter-company").addEventListener("change", () => {
+      pendingDeleteId = null;
+      renderAdminDashboard();
+    });
+
+    $("filter-search").addEventListener("input", () => {
+      pendingDeleteId = null;
+      renderAdminDashboard();
+    });
+
+    $("export-all-csv-btn").addEventListener("click", () => {
+      if (!isAdminUnlocked) return;
+      const filtered = getFilteredRecords();
+      if (filtered.length === 0) return;
+      const filterCompany = $("filter-company").value;
+      const tag = filterCompany === "ALL" ? "ทุกบริษัท" : filterCompany.replace(/[^\wก-๙\-]+/g, "_");
+      const today = $("input-date").value || "export";
+      downloadCSVFile(filtered, `สรุปคะแนนรวม_${tag}_${today}.csv`);
+    });
+
+    $("clear-records-btn").addEventListener("click", async () => {
+      if (!isAdminUnlocked) return;
+      if (!confirmClearPending) {
+        confirmClearPending = true;
+        setText("btn-clear-all", "คลิกอีกครั้งเพื่อยืนยันการลบทั้งหมด");
+        return;
+      }
+      const btn = $("clear-records-btn");
+      btn.disabled = true;
+      setText("btn-clear-all", "กำลังล้างข้อมูล...");
+      await clearAllRecords();
+      confirmClearPending = false;
+      btn.disabled = false;
+      setText("btn-clear-all", "ล้างข้อมูลทั้งหมด");
+      renderAdminDashboard();
+    });
+
+    // Change Admin Password Controls
+    $("toggle-pw-form-btn").addEventListener("click", () => {
+      $("pw-change-panel").hidden = !$("pw-change-panel").hidden;
+      $("pw-change-msg").textContent = "";
+    });
+
+    $("save-new-pw-btn").addEventListener("click", () => {
+      if (!isAdminUnlocked) return;
+      const oldPw = $("old-admin-pw").value;
+      const newPw = $("new-admin-pw").value.trim();
+      const confirmPw = $("confirm-admin-pw").value.trim();
+      const msgEl = $("pw-change-msg");
+
+      if (oldPw !== getAdminPassword()) {
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = "รหัสผ่านเดิมไม่ถูกต้อง";
+        return;
+      }
+      if (newPw.length < 4) {
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = "รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร";
+        return;
+      }
+      if (newPw !== confirmPw) {
+        msgEl.style.color = "var(--red)";
+        msgEl.textContent = "ยืนยันรหัสผ่านใหม่ไม่ตรงกัน";
+        return;
+      }
+      setAdminPassword(newPw);
+      $("old-admin-pw").value = "";
+      $("new-admin-pw").value = "";
+      $("confirm-admin-pw").value = "";
+      msgEl.style.color = "var(--green)";
+      msgEl.textContent = "เปลี่ยนรหัสผ่านเจ้าหน้าที่เรียบร้อยแล้ว";
+    });
+
+    // Initialize
+    initDefaultDate();
+    renderStatic();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
